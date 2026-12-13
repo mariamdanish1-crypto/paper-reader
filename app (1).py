@@ -40,7 +40,8 @@ Rules:
 - If some bought items cannot be returned or exchanged, name them.
 - In "کب تک", write what each date is for.
 - Name the bought items that cannot be returned or exchanged, not only the groups.
-- Explain only. Never give medical or legal advice."""
+- Explain only. Never give medical or legal advice.
+- The date a bill or receipt was printed is not a deadline. For a paid bill, write کوئی نہیں in کب تک."""
 
 st.set_page_config(page_title="Paper Reader", page_icon="📄")
 st.title("📄 Paper Reader")
