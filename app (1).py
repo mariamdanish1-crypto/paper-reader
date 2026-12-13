@@ -1,4 +1,7 @@
 import html
+import io
+import zipfile
+from xml.etree import ElementTree
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -43,12 +46,21 @@ Rules:
 - Explain only. Never give medical or legal advice.
 - The date a bill or receipt was printed is not a deadline. For a paid bill, write کوئی نہیں in کب تک."""
 
+def word_text(data):
+    """Get the words out of a Word (.docx) file."""
+    w = "{http://schemas.openxmlformats.org/wordprocessingml/2006/main}"
+    with zipfile.ZipFile(io.BytesIO(data)) as docx:
+        root = ElementTree.fromstring(docx.read("word/document.xml"))
+    lines = ["".join(t.text or "" for t in p.iter(w + "t")) for p in root.iter(w + "p")]
+    return "\n".join(line for line in lines if line.strip())
+
+
 st.set_page_config(page_title="Paper Reader", page_icon="📄")
 st.title("📄 Paper Reader")
-st.write("Upload a photo of a paper, or type its words. Hear it explained in Urdu.")
+st.write("Upload a photo, PDF or Word file of a paper, or type its words. Hear it explained in Urdu.")
 st.caption("Please cover ID numbers, bank details and passwords first.")
 
-photo = st.file_uploader("Photo of the paper", type=["jpg", "jpeg", "png"])
+photo = st.file_uploader("Photo, PDF or Word file", type=["jpg", "jpeg", "png", "pdf", "docx"])
 typed = st.text_area("Or type the words here")
 
 if st.button("Explain in Urdu", type="primary"):
@@ -60,7 +72,16 @@ if st.button("Explain in Urdu", type="primary"):
 
     today = datetime.now(ZoneInfo("Asia/Riyadh")).strftime("%d %B %Y")
     parts = [f"Today's date is {today}."]
-    if photo:
+    if photo and photo.name.lower().endswith(".docx"):
+        try:
+            words = word_text(photo.getvalue())
+        except Exception:
+            words = ""
+        if not words:
+            st.error("Could not read this Word file. Please send a photo of the paper.")
+            st.stop()
+        parts.append("The paper says:\n" + words)
+    elif photo:
         parts.append(types.Part.from_bytes(data=photo.getvalue(), mime_type=photo.type))
     if typed.strip():
         parts.append("The paper says:\n" + typed)
