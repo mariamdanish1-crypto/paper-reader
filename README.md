@@ -31,7 +31,17 @@ It also gives a warning when one is needed.
 
 The prompt (the instructions given to the AI) was improved by hand from version 1 to version 10. It was tried on phone messages (SMS), a school notice, a bank message, a hospital survey and a shop receipt. A restaurant bill and a handwritten school notebook page were also tried on the finished tool.
 
-One problem found: a paid bill's printed date was treated as a deadline. It was fixed with a new rule.
+### Some recorded results
+
+| Prompt | Paper | Result |
+|---|---|---|
+| v5 | Arabic weather SMS | About 9/10 |
+| v9 | Hospital survey SMS | About 9/10 |
+| v10 | Restaurant bill | Bill date treated as a deadline; fixed with a new rule |
+| v10 + new rule | Restaurant bill | Deadline line correct |
+| v10 + new rule | Handwritten school notebook | Correct |
+
+Scores were given by hand. The full early score table is not included.
 
 Testing with 5 users is the next step.
 
