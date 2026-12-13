@@ -4,7 +4,7 @@ import streamlit as st
 from google import genai
 from google.genai import types
 
-TEXT_MODEL = "gemini-3.8-flash"
+TEXT_MODEL = "gemini-flash-latest"
 VOICE_MODEL = "gemini-3.8-flash-tts"
 VOICE_NAME = "Kore"
 
